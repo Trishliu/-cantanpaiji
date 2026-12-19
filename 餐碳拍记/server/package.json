@@ -1,0 +1,13 @@
+{
+  "name": "carbon-meal-recognition-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "碳食记 App 的识别代理：转发照片到 DeepSeek 多模态模型，API Key 只存在本服务",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node index.mjs"
+  }
+}

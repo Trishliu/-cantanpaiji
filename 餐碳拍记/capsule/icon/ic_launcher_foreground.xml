@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 米白餐盘 -->
+    <path
+        android:fillColor="#FFFDF8"
+        android:pathData="M54,32 a22,22 0 1,1 -0.01,0 Z"/>
+    <path
+        android:fillColor="#ECF5EE"
+        android:pathData="M54,39 a15,15 0 1,1 -0.01,0 Z"/>
+    <!-- 盘中嫩叶 -->
+    <path
+        android:fillColor="#267A4A"
+        android:pathData="M54,40 C62,44 65,54 61,64 C56,68 48,68 44,63 C39,54 43,44 54,40 Z"/>
+    <path
+        android:fillColor="#ECF5EE"
+        android:pathData="M53,44 h2 v21 h-2 Z"/>
+</vector>

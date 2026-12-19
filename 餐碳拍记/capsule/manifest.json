@@ -1,0 +1,11 @@
+{
+  "applicationId": "ai_p_2938e3af4530d8ec",
+  "name": "餐碳拍记",
+  "version": "0.1.0",
+  "versionCode": 1,
+  "entry": "web/index.html",
+  "description": "拍一拍，记录每餐的全生命周期碳排放",
+  "orientation": "portrait",
+  "fullscreen": false,
+  "permissions": ["camera", "album"]
+}

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180">
+  <!-- 拍照指引插画：从斜上方俯拍整盘食物 -->
+  <rect x="10" y="14" width="220" height="152" rx="18" fill="#FAF6EC"/>
+  <!-- 桌面 -->
+  <ellipse cx="118" cy="128" rx="86" ry="26" fill="#F1E7D6"/>
+  <!-- 餐盘 -->
+  <ellipse cx="112" cy="118" rx="58" ry="20" fill="#FFFDF8"/>
+  <ellipse cx="112" cy="115" rx="42" ry="14" fill="#F5EFE2"/>
+  <!-- 盘中食物：米饭 / 蔬菜 / 主菜 -->
+  <path d="M84 112c0-8 7-13 14-13s14 5 14 13-7 12-14 12-14-4-14-12z" fill="#FFFDF8" stroke="#E7DCC6" stroke-width="1.5"/>
+  <path d="M116 114c6-2 11-6 12-11 5 3 7 8 5 13-2 5-9 7-14 6l-3-8z" fill="#3E9A63"/>
+  <path d="M116 103v11" stroke="#267A4A" stroke-width="1.4" stroke-linecap="round"/>
+  <ellipse cx="92" cy="114" rx="9" ry="6" fill="#D9B98C"/>
+  <circle cx="128" cy="112" r="3.4" fill="#E8A33D"/>
+  <circle cx="100" cy="110" r="2.6" fill="#E8A33D"/>
+  <!-- 手机（从右上方斜俯拍） -->
+  <g transform="rotate(-24 172 56)">
+    <rect x="152" y="26" width="40" height="62" rx="9" fill="#267A4A"/>
+    <rect x="157" y="32" width="30" height="44" rx="5" fill="#ECF5EE"/>
+    <circle cx="172" cy="54" r="6" fill="#267A4A"/>
+    <circle cx="172" cy="54" r="2.6" fill="#ECF5EE"/>
+  </g>
+  <!-- 俯拍方向虚线 -->
+  <path d="M150 78 128 96" stroke="#267A4A" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <!-- 角度示意弧 -->
+  <path d="M196 96a44 44 0 0 1-30 18" fill="none" stroke="#3E9A63" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+  <path d="M163 111l6 4 2-7z" fill="#3E9A63"/>
+  <!-- 光线 -->
+  <g stroke="#E8A33D" stroke-width="2" stroke-linecap="round">
+    <path d="M34 44v10"/>
+    <path d="M24 49l3 9"/>
+    <path d="M44 49l-3 9"/>
+  </g>
+</svg>

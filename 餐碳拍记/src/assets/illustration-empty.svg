@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160">
+  <!-- 空态插画：一份还没被填满的饮食日历 -->
+  <rect x="30" y="26" width="128" height="108" rx="14" fill="#FFFDF8" stroke="#E7DCC6" stroke-width="2"/>
+  <path d="M30 40a14 14 0 0 1 14-14h100a14 14 0 0 1 14 14v10H30V40z" fill="#267A4A"/>
+  <circle cx="62" cy="30" r="5" fill="#FAF6EC"/>
+  <circle cx="126" cy="30" r="5" fill="#FAF6EC"/>
+  <!-- 日历格子：两格已记录（绿），其余空 -->
+  <g fill="#F1E7D6">
+    <rect x="44" y="62" width="24" height="18" rx="4"/>
+    <rect x="82" y="62" width="24" height="18" rx="4"/>
+    <rect x="120" y="62" width="24" height="18" rx="4"/>
+    <rect x="44" y="90" width="24" height="18" rx="4"/>
+    <rect x="120" y="90" width="24" height="18" rx="4"/>
+  </g>
+  <rect x="82" y="90" width="24" height="18" rx="4" fill="#3E9A63"/>
+  <path d="M94 92.5c3.5 2 4.6 5.6 3 9.4-2 2.6-5.4 2.6-7.4.4-1.8-3.4-.6-7.8 4.4-9.8z" fill="#ECF5EE"/>
+  <!-- 飘落的叶子与闪光 -->
+  <path d="M158 34c7 4 9.5 12 6.5 20-4 4.6-11 4.6-15 .2-3.6-8-.4-15.8 8.5-20.2z" fill="#3E9A63"/>
+  <path d="M164 38v14" stroke="#ECF5EE" stroke-width="1.6" stroke-linecap="round"/>
+  <g stroke="#E8A33D" stroke-width="2.4" stroke-linecap="round">
+    <path d="M44 118l0 8"/>
+    <path d="M40 122l4 4"/>
+    <path d="M48 122l-4 4"/>
+  </g>
+  <circle cx="160" cy="96" r="3" fill="#E8A33D"/>
+  <circle cx="36" cy="82" r="2.4" fill="#3E9A63"/>
+</svg>

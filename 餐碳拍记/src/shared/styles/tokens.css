@@ -1,0 +1,146 @@
+/* =============================================================================
+ * 设计 token（唯一色值来源）
+ *
+ * 约束（见 references/05-styling.md）：
+ * 1. 字面量色值只允许出现在本文件，其它任何文件都必须使用 token 或 Tailwind 语义类。
+ * 2. token 用「空格分隔的 RGB 通道」书写，便于 Tailwind 用 rgb(var(--x) / <alpha-value>) 支持透明度。
+ * 3. 新增颜色 = 在 :root 加一个原始色阶 + 一个语义映射，缺一不可。
+ * 4. 语义 token 必须成对提供前景与背景（如 --primary / --primary-foreground）。
+ * 5. 前景/背景的配对要满足 4.5:1 对比度（可读性红线，门禁 G44 会逐对计算）。
+ * 6. 本工程只有一套配色：不得写死色值，也不得加 `dark:` 变体。
+ *
+ * 配色说明（一句话 + 三条依据）：
+ * 主色用**森林绿**，因为 ① 用户明确要求「绿色和米黄等令人舒适的色调」；
+ * ② 餐食碳排放记录属于自然 / 环保 / 健康类，用户预期是「自然、可信、温和」；
+ * ③ 角色取「浅（pale）」——记录类应用，柔和低饱和、不抢内容。
+ * 中性色统一为**暖（米黄）**；强调色只用在主按钮、关键数据与图表。
+ * ========================================================================== */
+
+:root {
+  /* ---------- 原始色阶（raw palette） ---------- */
+  /* 暖中性（米黄系）：底 → 卡片 → 分隔线 → 次要文字 → 正文，统一暖温度 */
+  --cream-0: 255 253 248;
+  --cream-50: 250 246 236;
+  --cream-100: 245 239 226;
+  --cream-150: 239 231 214;
+  --cream-200: 231 220 199;
+  --cream-300: 214 199 172;
+  --cream-400: 168 152 124;
+  --cream-500: 128 116 96;
+  --cream-550: 108 97 80;
+  --cream-700: 74 66 54;
+  --cream-800: 56 50 42;
+  --cream-900: 40 36 30;
+
+  /* 品牌绿（森林绿）：淡底 → 主色 → 按下 → 深色文字 */
+  --green-50: 236 245 238;
+  --green-100: 222 238 226;
+  --green-200: 190 222 200;
+  --green-300: 140 198 160;
+  --green-400: 94 172 122;
+  --green-500: 56 148 92;
+  --green-600: 38 122 74;
+  --green-700: 30 100 62;
+  --green-800: 25 82 52;
+  --green-900: 20 62 41;
+
+  /* 状态色：明色主题下当文字色用，取深档保证 4.5:1 */
+  --amber-800: 150 88 20;
+  --red-700: 185 28 28;
+
+  /* ---------- 语义 token（明色主题） ---------- */
+  --background: var(--cream-50);
+  --foreground: var(--cream-900);
+
+  --surface: var(--cream-0);
+  --surface-foreground: var(--cream-900);
+  --surface-muted: var(--cream-100);
+
+  --muted: var(--cream-100);
+  /* 次要文字：在 background / surface / muted 三种底上都达到 4.5:1（门禁 G44 会算） */
+  --muted-foreground: var(--cream-550);
+
+  --primary: var(--green-600);
+  --primary-foreground: var(--cream-0);
+  --primary-soft: var(--green-50);
+
+  --secondary: var(--cream-150);
+  --secondary-foreground: var(--cream-800);
+
+  --accent: var(--cream-100);
+  --accent-foreground: var(--cream-900);
+
+  --success: var(--green-800);
+  --success-foreground: var(--cream-0);
+  --warning: var(--amber-800);
+  --warning-foreground: var(--cream-0);
+  --danger: var(--red-700);
+  --danger-foreground: var(--cream-0);
+
+  --border: var(--cream-200);
+  --input: var(--cream-300);
+  --ring: var(--green-600);
+  --overlay: var(--cream-900);
+
+  /* 轻提示（App UI 顶部胶囊）：深色底 + 白字，不随 tone 变色 */
+  --toast: var(--cream-900);
+  --toast-foreground: var(--cream-0);
+
+  /* ---------- 形状 ---------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* 发丝线：真机（iOS / 安卓）都是 2x/3x 屏，0.5px 刚好落在 1 物理像素上。
+   * 用法：App UI 的分隔线用 `border-hairline`；控件描边仍用 1px（`border`）。 */
+  --hairline: 0.5px;
+
+  --shadow-sm: 0 1px 2px 0 rgb(40 36 30 / 0.06);
+  --shadow-md: 0 4px 12px -2px rgb(40 36 30 / 0.1);
+  --shadow-lg: 0 12px 32px -8px rgb(40 36 30 / 0.18);
+
+  /* ---------- 字体与排版 ---------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'HarmonyOS Sans SC', 'PingFang SC',
+    'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  /* 移动端 H5 字级（12 / 14 / 16 / 20）：正文与辅助 14 / 12，标题 16，大数字 20。 */
+  --text-caption: 12px;
+  --leading-caption: 16px;
+  --text-body: 14px;
+  --leading-body: 22px;
+  --text-title: 16px;
+  --leading-title: 22px;
+  --text-display: 20px;
+  --leading-display: 28px;
+
+  /* ---------- 布局尺寸（App UI） ---------- */
+  --navbar-height: 44px;
+  --tabbar-height: 56px;
+  --tap-min: 44px;
+
+  /* ---------- 动效 ---------- */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- 安全区 ---------- */
+  --safe-top: var(--sat, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--sab, env(safe-area-inset-bottom, 0px));
+  --safe-left: var(--sal, env(safe-area-inset-left, 0px));
+  --safe-right: var(--sar, env(safe-area-inset-right, 0px));
+
+  /* ---------- 分享海报画布专用 ----------
+   * 离屏 canvas 读不到 CSS 类，海报模块（src/shared/lib/poster.ts）在生成时
+   * 用 getComputedStyle 读取这组变量。色值唯一来源仍是本文件；组件样式照旧用语义 token。 */
+  --poster-background: 250 246 236;
+  --poster-paper: 255 253 248;
+  --poster-paper-edge: 231 220 199;
+  --poster-green: 38 122 74;
+  --poster-green-soft: 236 245 238;
+  --poster-ink: 40 36 34;
+  --poster-ink-muted: 108 97 80;
+  --poster-line: 231 220 199;
+}
